@@ -6,17 +6,23 @@ import 'features/auth/data/datasources/auth_local_ds.dart';
 import 'features/auth/domain/usecases/login_usecase.dart';
 import 'features/auth/domain/usecases/register_usecase.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
-import 'features/auth/domain/repositories/auth_repository.dart';
-import 'features/auth/data/repositories/auth_repository_impl.dart';
-import 'dart:async';
+import 'features/predio/domain/repositories/predio_repository.dart';
+import 'features/predio/data/repositories/predio_repository_impl.dart';
+import 'features/predio/data/datasources/predio_remote_ds.dart';
+import 'features/predio/domain/usecases/get_predios_usecase.dart';
+import 'features/predio/domain/usecases/create_predio_usecase.dart';
+import 'features/predio/domain/usecases/update_predio_usecase.dart';
+import 'features/predio/domain/usecases/delete_predio_usecase.dart';
+import 'features/predio/presentation/bloc/predio_bloc.dart';
 
 final GetIt di = GetIt.instance;
 
 Future<void> setupDI() async {
-  // Datasources (dummy implementations can be added later)
+  // --- Auth ---
+  // Datasources
   di.registerFactory<AuthRemoteDataSource>(() => _DummyRemoteDS());
   di.registerFactory<AuthLocalDataSource>(() => _DummyLocalDS());
-  // Repository implementation
+  // Repository
   di.registerFactory<AuthRepository>(() => AuthRepositoryImpl(
       remote: di<AuthRemoteDataSource>(), local: di<AuthLocalDataSource>()));
   // Use cases
@@ -27,6 +33,29 @@ Future<void> setupDI() async {
   di.registerFactory<AuthBloc>(() => AuthBloc(
       loginUseCase: di<LoginUseCase>(),
       registerUseCase: di<RegisterUseCase>()));
+
+  // --- Predio ---
+  // Datasources
+  di.registerFactory<PredioRemoteDataSource>(() => PredioRemoteDataSourceImpl());
+  // Repository
+  di.registerFactory<PredioRepository>(
+      () => PredioRepositoryImpl(remoteDataSource: di<PredioRemoteDataSource>()));
+  // Use cases
+  di.registerFactory<GetPrediosUseCase>(
+      () => GetPrediosUseCase(di<PredioRepository>()));
+  di.registerFactory<CreatePredioUseCase>(
+      () => CreatePredioUseCase(di<PredioRepository>()));
+  di.registerFactory<UpdatePredioUseCase>(
+      () => UpdatePredioUseCase(di<PredioRepository>()));
+  di.registerFactory<DeletePredioUseCase>(
+      () => DeletePredioUseCase(di<PredioRepository>()));
+  // Bloc
+  di.registerFactory<PredioBloc>(() => PredioBloc(
+        getPrediosUseCase: di<GetPrediosUseCase>(),
+        createPredioUseCase: di<CreatePredioUseCase>(),
+        updatePredioUseCase: di<UpdatePredioUseCase>(),
+        deletePredioUseCase: di<DeletePredioUseCase>(),
+      ));
 }
 
 // Simple dummy implementations for now (to satisfy DI at startup)
