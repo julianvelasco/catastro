@@ -6,6 +6,7 @@ import '../../domain/usecases/filtrar_predios_usecase.dart';
 import '../../domain/usecases/buscar_predio_usecase.dart';
 import '../../domain/usecases/obtener_preferencias_usecase.dart';
 import '../../domain/usecases/guardar_preferencias_usecase.dart';
+import '../../../predio/domain/usecases/get_predios_igac_usecase.dart';
 import 'mapa_event.dart';
 import 'mapa_state.dart';
 
@@ -15,6 +16,7 @@ class MapaBloc extends Bloc<MapaEvent, MapaState> {
   final BuscarPredioUseCase buscarPredioUseCase;
   final ObtenerPreferenciasUseCase obtenerPreferenciasUseCase;
   final GuardarPreferenciasUseCase guardarPreferenciasUseCase;
+  final GetPrediosIgacUseCase getPrediosIgacUseCase;
 
   MapaBloc({
     required this.cargarPrediosUseCase,
@@ -22,6 +24,7 @@ class MapaBloc extends Bloc<MapaEvent, MapaState> {
     required this.buscarPredioUseCase,
     required this.obtenerPreferenciasUseCase,
     required this.guardarPreferenciasUseCase,
+    required this.getPrediosIgacUseCase,
   }) : super(MapaState(preferencias: PreferenciasMapa.defaultPreferences())) {
     on<InicializarMapa>(_onInicializarMapa);
     on<CargarPredios>(_onCargarPredios);
@@ -29,6 +32,7 @@ class MapaBloc extends Bloc<MapaEvent, MapaState> {
     on<BuscarPredioEvent>(_onBuscarPredio);
     on<ActualizarPreferencias>(_onActualizarPreferencias);
     on<SeleccionarPredio>(_onSeleccionarPredio);
+    on<CargarPrediosIgac>(_onCargarPrediosIgac);
   }
 
   Future<void> _onInicializarMapa(InicializarMapa event, Emitter<MapaState> emit) async {
@@ -105,5 +109,21 @@ class MapaBloc extends Bloc<MapaEvent, MapaState> {
 
   void _onSeleccionarPredio(SeleccionarPredio event, Emitter<MapaState> emit) {
     emit(state.copyWith(predioSeleccionado: event.predio));
+  }
+
+  Future<void> _onCargarPrediosIgac(CargarPrediosIgac event, Emitter<MapaState> emit) async {
+    emit(state.copyWith(status: MapaStatus.loading));
+    final result = await getPrediosIgacUseCase(event.bbox);
+
+    result.fold(
+      (failure) => emit(state.copyWith(
+        status: MapaStatus.failure,
+        errorMessage: 'Error al cargar predios del IGAC',
+      )),
+      (predios) => emit(state.copyWith(
+        status: MapaStatus.success,
+        prediosIgac: predios,
+      )),
+    );
   }
 }

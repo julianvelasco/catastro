@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../presentation/pages/splash_page.dart';
 import '../../presentation/pages/onboarding_page.dart';
-import '../../features/mapa/presentation/pages/mapa_catastral_page.dart';
+import '../../features/mapa/presentation/pages/mapa_page.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
 
@@ -43,7 +43,7 @@ class AppRouter {
       GoRoute(path: '/home', builder: (context, state) => const MainPage()),
       GoRoute(
           path: '/mapa',
-          builder: (context, state) => const MapaCatastralPage()),
+          builder: (context, state) => const MapaPage()),
       GoRoute(
         path: '/predios',
         builder: (context, state) => BlocProvider(

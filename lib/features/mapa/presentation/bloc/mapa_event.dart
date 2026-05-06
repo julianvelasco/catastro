@@ -45,3 +45,11 @@ class SeleccionarPredio extends MapaEvent {
   @override
   List<Object?> get props => [predio];
 }
+
+class CargarPrediosIgac extends MapaEvent {
+  final String bbox;
+  const CargarPrediosIgac(this.bbox);
+
+  @override
+  List<Object?> get props => [bbox];
+}

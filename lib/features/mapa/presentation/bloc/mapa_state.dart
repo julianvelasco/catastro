@@ -8,6 +8,7 @@ class MapaState extends Equatable {
   final MapaStatus status;
   final List<Predio> predios;
   final List<Predio> prediosFiltrados;
+  final List<Predio> prediosIgac;
   final Predio? predioSeleccionado;
   final PreferenciasMapa preferencias;
   final String? errorMessage;
@@ -16,6 +17,7 @@ class MapaState extends Equatable {
     this.status = MapaStatus.initial,
     this.predios = const [],
     this.prediosFiltrados = const [],
+    this.prediosIgac = const [],
     this.predioSeleccionado,
     required this.preferencias,
     this.errorMessage,
@@ -25,6 +27,7 @@ class MapaState extends Equatable {
     MapaStatus? status,
     List<Predio>? predios,
     List<Predio>? prediosFiltrados,
+    List<Predio>? prediosIgac,
     Predio? predioSeleccionado,
     PreferenciasMapa? preferencias,
     String? errorMessage,
@@ -33,6 +36,7 @@ class MapaState extends Equatable {
       status: status ?? this.status,
       predios: predios ?? this.predios,
       prediosFiltrados: prediosFiltrados ?? this.prediosFiltrados,
+      prediosIgac: prediosIgac ?? this.prediosIgac,
       predioSeleccionado: predioSeleccionado, // Permite null
       preferencias: preferencias ?? this.preferencias,
       errorMessage: errorMessage ?? this.errorMessage,
@@ -44,6 +48,7 @@ class MapaState extends Equatable {
         status,
         predios,
         prediosFiltrados,
+        prediosIgac,
         predioSeleccionado,
         preferencias,
         errorMessage,

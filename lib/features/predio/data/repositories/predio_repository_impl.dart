@@ -2,13 +2,28 @@ import 'package:dartz/dartz.dart';
 import '../../../../core/errors/failures.dart';
 import '../../domain/entities/predio.dart';
 import '../../domain/repositories/predio_repository.dart';
+import '../datasources/igac_wfs_datasource.dart';
 import '../datasources/predio_remote_ds.dart';
 import '../models/predio_model.dart';
 
 class PredioRepositoryImpl implements PredioRepository {
   final PredioRemoteDataSource remoteDataSource;
+  final IgacWfsDatasource igacWfsDatasource;
 
-  PredioRepositoryImpl({required this.remoteDataSource});
+  PredioRepositoryImpl({
+    required this.remoteDataSource,
+    required this.igacWfsDatasource,
+  });
+
+  @override
+  Future<Either<Failure, List<Predio>>> getPrediosPublicos(String bbox) async {
+    try {
+      final predios = await igacWfsDatasource.getPrediosInBbox(bbox);
+      return Right(predios);
+    } catch (e) {
+      return Left(ServerFailure(e.toString()));
+    }
+  }
 
   @override
   Future<Either<Failure, List<Predio>>> getPrediosByUserId(
