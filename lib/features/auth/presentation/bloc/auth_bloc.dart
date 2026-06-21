@@ -5,6 +5,7 @@ import '../../domain/repositories/auth_repository.dart';
 import '../../domain/usecases/login_usecase.dart';
 import '../../domain/usecases/register_usecase.dart';
 import 'auth_event.dart';
+export 'auth_state.dart';
 import 'auth_state.dart';
 import '../../../../core/errors/failures.dart';
 import '../../domain/entities/user.dart';

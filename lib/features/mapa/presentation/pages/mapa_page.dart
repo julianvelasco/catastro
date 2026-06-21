@@ -127,9 +127,13 @@ class _MapaViewState extends State<MapaView> {
             left: 15,
             right: 15,
             child: BarraBusquedaWidget(
-              onChanged: (query) {
+              onSearch: (query) {
                 context.read<MapaBloc>().add(BuscarPredioEvent(query));
               },
+              onClear: () {
+                context.read<MapaBloc>().add(const BuscarPredioEvent(''));
+              },
+              controller: TextEditingController(),
             ),
           ),
 
@@ -137,7 +141,22 @@ class _MapaViewState extends State<MapaView> {
           Positioned(
             top: MediaQuery.of(context).padding.top + 70,
             right: 15,
-            child: const ControlesFiltroWidget(),
+            child: BlocBuilder<FiltroBloc, FiltroState>(
+              builder: (context, filtroState) {
+                return ControlesFiltroWidget(
+                  filtroActual: filtroState.filtro,
+                  onMunicipioChanged: (value) {
+                    context.read<FiltroBloc>().add(CambiarMunicipio(value));
+                  },
+                  onVeredaChanged: (value) {
+                    context.read<FiltroBloc>().add(CambiarVereda(value));
+                  },
+                  onClear: () {
+                    context.read<FiltroBloc>().add(const LimpiarFiltros());
+                  },
+                );
+              },
+            ),
           ),
 
           // Botón Mi Ubicación

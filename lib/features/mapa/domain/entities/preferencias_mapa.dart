@@ -20,6 +20,14 @@ class PreferenciasMapa extends Equatable {
     );
   }
 
+  PreferenciasMapa copyWith({double? zoom, Coordenada? centro, String? capaBase}) {
+    return PreferenciasMapa(
+      zoom: zoom ?? this.zoom,
+      centro: centro ?? this.centro,
+      capaBase: capaBase ?? this.capaBase,
+    );
+  }
+
   @override
   List<Object?> get props => [zoom, centro, capaBase];
 }

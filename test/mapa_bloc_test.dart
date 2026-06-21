@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';
 import 'package:mockito/annotations.dart';
 import 'package:dartz/dartz.dart';
+import 'package:siscat/core/errors/failures.dart';
 import 'package:siscat/core/usecases/usecase.dart';
 import 'package:siscat/features/mapa/domain/usecases/cargar_predios_usecase.dart';
 import 'package:siscat/features/mapa/domain/usecases/filtrar_predios_usecase.dart';
@@ -9,6 +10,7 @@ import 'package:siscat/features/mapa/domain/usecases/buscar_predio_usecase.dart'
 import 'package:siscat/features/mapa/domain/usecases/obtener_preferencias_usecase.dart';
 import 'package:siscat/features/mapa/domain/usecases/guardar_preferencias_usecase.dart';
 import 'package:siscat/features/mapa/presentation/bloc/mapa_bloc.dart';
+import 'package:siscat/features/predio/domain/usecases/get_predios_igac_usecase.dart';
 import 'package:siscat/features/mapa/presentation/bloc/mapa_event.dart';
 import 'package:siscat/features/mapa/presentation/bloc/mapa_state.dart';
 import 'package:siscat/features/mapa/domain/entities/preferencias_mapa.dart';
@@ -16,6 +18,9 @@ import 'package:siscat/features/mapa/domain/entities/coordenada.dart';
 import 'package:siscat/features/predio/domain/entities/predio.dart';
 
 import 'mapa_bloc_test.mocks.dart';
+
+class MockGetPrediosIgacUseCase extends Mock
+    implements GetPrediosIgacUseCase {}
 
 @GenerateMocks([
   CargarPrediosUseCase,
@@ -31,6 +36,7 @@ void main() {
   late MockBuscarPredioUseCase mockBuscarPredioUseCase;
   late MockObtenerPreferenciasUseCase mockObtenerPreferenciasUseCase;
   late MockGuardarPreferenciasUseCase mockGuardarPreferenciasUseCase;
+  late MockGetPrediosIgacUseCase mockGetPrediosIgacUseCase;
 
   setUp(() {
     mockCargarPrediosUseCase = MockCargarPrediosUseCase();
@@ -38,6 +44,7 @@ void main() {
     mockBuscarPredioUseCase = MockBuscarPredioUseCase();
     mockObtenerPreferenciasUseCase = MockObtenerPreferenciasUseCase();
     mockGuardarPreferenciasUseCase = MockGuardarPreferenciasUseCase();
+    mockGetPrediosIgacUseCase = MockGetPrediosIgacUseCase();
 
     bloc = MapaBloc(
       cargarPrediosUseCase: mockCargarPrediosUseCase,
@@ -45,6 +52,7 @@ void main() {
       buscarPredioUseCase: mockBuscarPredioUseCase,
       obtenerPreferenciasUseCase: mockObtenerPreferenciasUseCase,
       guardarPreferenciasUseCase: mockGuardarPreferenciasUseCase,
+      getPrediosIgacUseCase: mockGetPrediosIgacUseCase,
     );
   });
 
